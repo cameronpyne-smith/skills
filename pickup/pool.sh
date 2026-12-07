@@ -31,7 +31,8 @@ query($q:String!,$endCursor:String){
     nodes{...on Issue{
       number title createdAt
       subIssuesSummary{total completed}
-      closedByPullRequestsReferences(first:5,includeClosedPrs:false){nodes{state}}
+      closedByPullRequestsReferences(first:10,includeClosedPrs:true){nodes{state}}
+      timelineItems(first:50,itemTypes:[CROSS_REFERENCED_EVENT]){nodes{...on CrossReferencedEvent{source{...on PullRequest{state}}}}}
       projectItems(first:10){nodes{project{number} status:fieldValueByName(name:"Status"){...on ProjectV2ItemFieldSingleSelectValue{name}}}}
     }}
   }
@@ -42,7 +43,7 @@ query($q:String!,$endCursor:String){
   | (if (\$ps|index($project)) then (\$st // \"No Status\") elif (\$ps|length)==0 then \"No Status\" else \"intake\" end) as \$col
   | select(\$col as \$c | $cols_json | index(\$c))
   | select((.subIssuesSummary.total - .subIssuesSummary.completed) == 0)
-  | select([.closedByPullRequestsReferences.nodes[]|select(.state==\"OPEN\")]|length==0)
+  | select([.closedByPullRequestsReferences.nodes[], .timelineItems.nodes[].source|select(.state==\"OPEN\" or .state==\"MERGED\")]|length==0)
   | [\$col, .number, .createdAt[0:10], (if (\$ps|index($project)) then \"on-board\" else \"off-board\" end), .title]
   | @tsv
 "

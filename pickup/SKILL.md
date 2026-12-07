@@ -60,7 +60,7 @@ skip:
 bash <base>/pool.sh --label "<label>" --exclude "<exclude>" --columns "<columns>"
 ```
 
-It prints `column  number  created  on-board|off-board  title`, one tab-separated line per open, unassigned ticket with the label and none of the excluded labels, in one of the columns. It has already dropped parents with open sub-issues, tickets with an open PR, and tickets on another board but not on Remundo (BA intake). A ticket on no board at all counts as No Status.
+It prints `column  number  created  on-board|off-board  title`, one tab-separated line per open, unassigned ticket with the label and none of the excluded labels, in one of the columns. It has already dropped parents with open sub-issues, tickets with an open or merged PR linked (closing reference or cross-reference — someone is on it, or it is done but not closed), and tickets on another board but not on Remundo (BA intake). A ticket on no board at all counts as No Status.
 
 Then drop tickets that are in `in-flight`, `shipped` or `skip`, or that have any captain state dir (`../captain/.state/<id>` or `<id>-*`).
 
