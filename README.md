@@ -12,6 +12,7 @@ Copy the skill folder into `~/.claude/skills/<skill-name>/SKILL.md` for personal
 
 ## Description
 - **grill-me** — Reach a shared understanding with the agent, like /plan. (Copy of mattpocock/skills).
+- **implement [path | slug] [staffing notes]** — Builds an agreed plan end to end without per-step confirmation (**Claude Code only**). Writes the plan to `implement/.state/<slug>/`, splits it into stages and parallel waves, and stops once for you to approve the staffing (which model does each stage, how many at once) and answer any questions it can already foresee. Workers then build in a worktree per repo, test-first for behavioural stages; the coordinator verifies and commits each stage. Anything needing your decision is saved for one report at the end, alongside the assumptions it made. Resumable; bare `/implement` lists runs. Offered by **grill-me** when a grill ends in a plan. Depends on **tdd**.
 - **summarise** — Condenses a response to bullet-point TL;DR only. One-shot, no persistence.
 - **discuss** — Discussion-only mode. Critically examines an idea — challenges assumptions, surfaces trade-offs, proposes alternatives. No implementation.
 - **troubleshoot** — Systematic narrowing-down mode for issues the AI cannot directly observe. Guides information gathering step-by-step until root cause is certain before suggesting a fix.

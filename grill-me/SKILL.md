@@ -8,3 +8,5 @@ Interview me relentlessly about every aspect of this plan until we reach a share
 Ask the questions one at a time.
 
 If a question can be answered by exploring the codebase, explore the codebase instead.
+
+When every branch is resolved and what we agreed is a plan to build, ask once whether to implement it now. On yes, invoke the **implement** skill, passing along anything I said about how to staff it; the plan is the one in this conversation.
